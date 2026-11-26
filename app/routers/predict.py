@@ -6,4 +6,7 @@ from app.services.modelo import predecir
 router = APIRouter()
 
 
-# TODO: POST /predict (entrada PrestamoEntrada, salida PrediccionSalida)
+@router.post("/predict", response_model=PrediccionSalida)
+def predict(entrada: PrestamoEntrada):
+    """Prediccion directa, sin LLM. Pydantic valida el body y devuelve 422 si no cuadra."""
+    return predecir(entrada)

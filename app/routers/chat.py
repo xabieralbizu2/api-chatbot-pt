@@ -7,4 +7,8 @@ from app.services.orquestador import responder
 router = APIRouter()
 
 
-# TODO: POST /chat (entrada ChatEntrada, salida ChatSalida). Recibe el LLM con Depends(get_llm)
+@router.post("/chat", response_model=ChatSalida)
+def chat(entrada: ChatEntrada, llm=Depends(get_llm)):
+    """Chat con el agente. El LLM entra por inyeccion de dependencias para que los
+    tests puedan sustituirlo por uno falso con app.dependency_overrides."""
+    return responder(entrada.mensajes, llm)
